@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { createAttestationHash } from './stellar.ts';
 
@@ -104,7 +105,10 @@ interface StoreState {
   admin_audit_logs: AdminAuditLogRecord[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR =
+  process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join(os.tmpdir(), 'stepvault-data')
+    : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'stepvault-store.json');
 const ONE_DAY_SEC = 86400;
 

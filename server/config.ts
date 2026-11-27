@@ -67,7 +67,14 @@ export function loadConfig(): AppConfig {
   const veilAppId = (process.env.VEIL_APP_ID || process.env.VITE_VEIL_APP_ID || '').trim();
   const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
   const googleClientSecret = (process.env.GOOGLE_CLIENT_SECRET || '').trim();
-  const appUrl = (process.env.APP_URL || 'http://localhost:3000').trim().replace(/\/+$/, '');
+  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : '';
+  const appUrl = (process.env.APP_URL || vercelUrl || 'http://localhost:3000')
+    .trim()
+    .replace(/\/+$/, '');
 
   return {
     port: Number(process.env.PORT) || 3000,

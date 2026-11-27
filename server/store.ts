@@ -454,10 +454,10 @@ export class StepVaultStore {
   }
 
   // SEP-10 Auth Challenges
-  createAuthChallenge(publicKey: string): AuthChallengeRecord {
+  createAuthChallenge(publicKey: string, customNonce?: string): AuthChallengeRecord {
     const now = Date.now();
     this.state.auth_challenges = this.state.auth_challenges.filter((c) => c.expiresAt > now);
-    const nonce = crypto.randomBytes(32).toString('hex');
+    const nonce = customNonce || crypto.randomBytes(32).toString('hex');
     const record: AuthChallengeRecord = {
       id: `auth-${crypto.randomBytes(8).toString('hex')}`,
       publicKey,
@@ -470,15 +470,38 @@ export class StepVaultStore {
     return record;
   }
 
-  consumeAuthChallenge(publicKey: string, nonce: string): AuthChallengeRecord | null {
+  consumeAuthChallenge(
+    publicKey: string,
+    nonce: string,
+    verifyStatelessFallback?: (pk: string, n: string) => boolean
+  ): AuthChallengeRecord | null {
     const now = Date.now();
-    const found = this.state.auth_challenges.find(
-      (c) => c.publicKey === publicKey && c.nonce === nonce && !c.used && c.expiresAt > now
+    const existing = this.state.auth_challenges.find(
+      (c) => c.publicKey === publicKey && c.nonce === nonce
     );
-    if (!found) return null;
-    found.used = true;
-    this.persist();
-    return found;
+    if (existing) {
+      if (existing.used || existing.expiresAt <= now) {
+        return null;
+      }
+      existing.used = true;
+      this.persist();
+      return existing;
+    }
+
+    if (verifyStatelessFallback && verifyStatelessFallback(publicKey, nonce)) {
+      const record: AuthChallengeRecord = {
+        id: `auth-${crypto.randomBytes(8).toString('hex')}`,
+        publicKey,
+        nonce,
+        expiresAt: now + 5 * 60 * 1000,
+        used: true,
+      };
+      this.state.auth_challenges.push(record);
+      this.persist();
+      return record;
+    }
+
+    return null;
   }
 
   // Users Private

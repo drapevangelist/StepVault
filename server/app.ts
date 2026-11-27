@@ -10,11 +10,13 @@ import {
   clearSessionCookie,
   createAdminMiddleware,
   createAuthMiddleware,
+  createSignedChallengeNonce,
   createSignedOAuthState,
   isSafeCookieMutation,
   isWalletAdmin,
   setSessionCookie,
   signSessionToken,
+  verifySignedChallengeNonce,
   verifySignedOAuthState,
 } from './auth.ts';
 import {
@@ -161,7 +163,8 @@ export function createApiApp(customConfig?: AppConfig): {
       return;
     }
 
-    const challenge = store.createAuthChallenge(publicKey);
+    const signedNonce = createSignedChallengeNonce(config, publicKey);
+    const challenge = store.createAuthChallenge(publicKey, signedNonce);
     const challengeXdr = buildSep10ChallengeXdr(config, publicKey, challenge.nonce);
 
     res.json({
@@ -185,7 +188,9 @@ export function createApiApp(customConfig?: AppConfig): {
       return;
     }
 
-    const consumed = store.consumeAuthChallenge(verified.publicKey, verified.nonceHex);
+    const consumed = store.consumeAuthChallenge(verified.publicKey, verified.nonceHex, (pk, nonce) =>
+      verifySignedChallengeNonce(config, pk, nonce)
+    );
     if (!consumed) {
       res.status(401).json({ error: 'SEP-10 challenge expired, used, or invalid.' });
       return;

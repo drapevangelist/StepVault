@@ -1,0 +1,248 @@
+{
+  "auth_challenges": [
+    {
+      "id": "auth-eb27137e7a56f186",
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "nonce": "f52929e208bc4e82fbce65416b099b5c024777b06433966a55578f3eb41ebdd8",
+      "expiresAt": 1795791708168,
+      "used": false
+    }
+  ],
+  "users_private": [
+    {
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "nickname": "Maya R.",
+      "privateEmail": "maya.runner@example.com",
+      "healthConnected": true,
+      "healthAccountLinked": true,
+      "healthUserId": "gh-maya-418",
+      "lastSyncedAt": 1795785812000,
+      "riskScore": 4,
+      "createdAt": 1794493412000
+    },
+    {
+      "publicKey": "GB7TAYRUZGE6TVT7NHP5SMIZRNQA6PLM423EYISAOAP3MKYIQMVYP2JO",
+      "nickname": "Devon K.",
+      "privateEmail": "devon.k@example.com",
+      "healthConnected": true,
+      "healthAccountLinked": true,
+      "healthUserId": "gh-devon-209",
+      "lastSyncedAt": 1795782212000,
+      "riskScore": 12,
+      "createdAt": 1794579812000
+    },
+    {
+      "publicKey": "GDQP2KPQGKIHYJGXNUIYOMHARUARCA7DJT5FO2FFOOKY3B2WSQHG4W37",
+      "nickname": "Jordan T.",
+      "privateEmail": "jordan.t@example.com",
+      "healthConnected": true,
+      "healthAccountLinked": true,
+      "healthUserId": "gh-jordan-911",
+      "lastSyncedAt": 1795784012000,
+      "riskScore": 68,
+      "createdAt": 1794925412000
+    }
+  ],
+  "user_health_tokens": [],
+  "challenges": [
+    {
+      "id": "pool-active-8k",
+      "title": "10-Day Consistency Sprint — 8,000 Steps/Day",
+      "createdBy": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "stakeAmountUsdc": 50,
+      "durationDays": 10,
+      "dailyStepTarget": 8000,
+      "startTimestamp": 1795443812,
+      "endTimestamp": 1796307812,
+      "reviewEndTimestamp": 1796394212,
+      "status": "ACTIVE",
+      "participantCount": 3,
+      "totalStakedUsdc": 150,
+      "attestationHash": "5dc805b1ba83f5f8c5e9bbea1d4ea6b5e8dbac030c8d1e39b02acc910c0b9eb7"
+    },
+    {
+      "id": "pool-open-10k",
+      "title": "14-Day Executive 10K Accountability Pool",
+      "createdBy": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "stakeAmountUsdc": 100,
+      "durationDays": 14,
+      "dailyStepTarget": 10000,
+      "startTimestamp": 1795962212,
+      "endTimestamp": 1797171812,
+      "reviewEndTimestamp": 1797258212,
+      "status": "OPEN",
+      "participantCount": 2,
+      "totalStakedUsdc": 200,
+      "attestationHash": "2eddf3e1de63fc6b465c44f9e5c750662c23b71e9babd280911d25f79ef1563b"
+    },
+    {
+      "id": "pool-review-7k",
+      "title": "7-Day Recovery Habit — 7,000 Steps/Day",
+      "createdBy": "GB7TAYRUZGE6TVT7NHP5SMIZRNQA6PLM423EYISAOAP3MKYIQMVYP2JO",
+      "stakeAmountUsdc": 40,
+      "durationDays": 7,
+      "dailyStepTarget": 7000,
+      "startTimestamp": 1795163012,
+      "endTimestamp": 1795767812,
+      "reviewEndTimestamp": 1795854212,
+      "status": "IN_REVIEW",
+      "participantCount": 3,
+      "totalStakedUsdc": 120,
+      "attestationHash": "49e1cfb1a1bc8187eeb15e882268f153e039d12850d0b098ff745537bf6461a6"
+    },
+    {
+      "id": "pool-ready-5k",
+      "title": "5-Day Morning Walk — 5,000 Steps/Day",
+      "createdBy": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "stakeAmountUsdc": 25,
+      "durationDays": 5,
+      "dailyStepTarget": 5000,
+      "startTimestamp": 1795263812,
+      "endTimestamp": 1795695812,
+      "reviewEndTimestamp": 1795782212,
+      "status": "IN_REVIEW",
+      "participantCount": 2,
+      "totalStakedUsdc": 50,
+      "attestationHash": "cfbeb223fd2c494fa97f03c592ef7388f9220be6f37f0e953bfebc2fb1ca76fb"
+    }
+  ],
+  "participants": [
+    {
+      "id": "part-a-active",
+      "challengeId": "pool-active-8k",
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "joinedAt": 1795440212,
+      "daysCompleted": 4,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-b-active",
+      "challengeId": "pool-active-8k",
+      "publicKey": "GB7TAYRUZGE6TVT7NHP5SMIZRNQA6PLM423EYISAOAP3MKYIQMVYP2JO",
+      "joinedAt": 1795442012,
+      "daysCompleted": 3,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-c-active",
+      "challengeId": "pool-active-8k",
+      "publicKey": "GDQP2KPQGKIHYJGXNUIYOMHARUARCA7DJT5FO2FFOOKY3B2WSQHG4W37",
+      "joinedAt": 1795442912,
+      "daysCompleted": 2,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-a-open",
+      "challengeId": "pool-open-10k",
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "joinedAt": 1795782212,
+      "daysCompleted": 0,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-b-open",
+      "challengeId": "pool-open-10k",
+      "publicKey": "GB7TAYRUZGE6TVT7NHP5SMIZRNQA6PLM423EYISAOAP3MKYIQMVYP2JO",
+      "joinedAt": 1795785812,
+      "daysCompleted": 0,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-a-rev",
+      "challengeId": "pool-review-7k",
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "joinedAt": 1795159412,
+      "daysCompleted": 7,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-b-rev",
+      "challengeId": "pool-review-7k",
+      "publicKey": "GB7TAYRUZGE6TVT7NHP5SMIZRNQA6PLM423EYISAOAP3MKYIQMVYP2JO",
+      "joinedAt": 1795161212,
+      "daysCompleted": 7,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-c-rev",
+      "challengeId": "pool-review-7k",
+      "publicKey": "GDQP2KPQGKIHYJGXNUIYOMHARUARCA7DJT5FO2FFOOKY3B2WSQHG4W37",
+      "joinedAt": 1795162112,
+      "daysCompleted": 5,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-a-ready",
+      "challengeId": "pool-ready-5k",
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "joinedAt": 1795260212,
+      "daysCompleted": 5,
+      "payoutUsdc": 0,
+      "claimed": false
+    },
+    {
+      "id": "part-b-ready",
+      "challengeId": "pool-ready-5k",
+      "publicKey": "GB7TAYRUZGE6TVT7NHP5SMIZRNQA6PLM423EYISAOAP3MKYIQMVYP2JO",
+      "joinedAt": 1795262012,
+      "daysCompleted": 3,
+      "payoutUsdc": 0,
+      "claimed": false
+    }
+  ],
+  "daily_steps": [
+    {
+      "id": "step-1",
+      "challengeId": "pool-review-7k",
+      "publicKey": "GDQP2KPQGKIHYJGXNUIYOMHARUARCA7DJT5FO2FFOOKY3B2WSQHG4W37",
+      "dateStr": "2026-11-26",
+      "steps": 42150,
+      "source": "GOOGLE_HEALTH_API",
+      "isFlagged": true,
+      "verificationStatus": "FLAGGED",
+      "syncedAt": 1795785812000
+    },
+    {
+      "id": "step-2",
+      "challengeId": "pool-active-8k",
+      "publicKey": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "dateStr": "2026-11-27",
+      "steps": 9420,
+      "source": "GOOGLE_HEALTH_API",
+      "isFlagged": false,
+      "verificationStatus": "VERIFIED",
+      "syncedAt": 1795787612000
+    }
+  ],
+  "fraud_flags": [
+    {
+      "id": "flag-review-1",
+      "publicKey": "GDQP2KPQGKIHYJGXNUIYOMHARUARCA7DJT5FO2FFOOKY3B2WSQHG4W37",
+      "challengeId": "pool-review-7k",
+      "dateStr": "2026-11-26",
+      "steps": 42150,
+      "reason": "Abnormal single-burst spike (42,150 steps) with manual data origin",
+      "status": "PENDING",
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  ],
+  "admin_audit_logs": [
+    {
+      "id": "audit-seed-1",
+      "adminWallet": "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN7",
+      "action": "CREATE_CHALLENGE",
+      "targetId": "pool-active-8k",
+      "metadata": "10d · 8,000 steps/day · 50 USDC",
+      "timestamp": 1795440212
+    }
+  ]
+}

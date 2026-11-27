@@ -239,3 +239,40 @@ export function verifySignedOAuthState(config: AppConfig, state: string): string
     return null;
   }
 }
+
+export function createSignedChallengeNonce(config: AppConfig, publicKey: string): string {
+  const randHex = crypto.randomBytes(12).toString('hex'); // 24 hex chars
+  const expHex = Math.floor(Date.now() / 1000 + 300)
+    .toString(16)
+    .padStart(8, '0'); // 8 hex chars
+  const macHex = crypto
+    .createHmac('sha256', config.jwtSecret)
+    .update(`sep10:${publicKey}:${randHex}:${expHex}`)
+    .digest('hex')
+    .slice(0, 32); // 32 hex chars
+  return `${randHex}${expHex}${macHex}`; // 64 hex chars (<= 64-byte Stellar manageData limit)
+}
+
+export function verifySignedChallengeNonce(
+  config: AppConfig,
+  publicKey: string,
+  nonceHex: string
+): boolean {
+  if (!/^[0-9a-f]{64}$/i.test(nonceHex)) return false;
+  const randHex = nonceHex.slice(0, 24).toLowerCase();
+  const expHex = nonceHex.slice(24, 32).toLowerCase();
+  const providedMac = nonceHex.slice(32, 64).toLowerCase();
+  const expSec = Number.parseInt(expHex, 16);
+  if (!Number.isFinite(expSec) || expSec < Math.floor(Date.now() / 1000)) {
+    return false;
+  }
+  const expectedMac = crypto
+    .createHmac('sha256', config.jwtSecret)
+    .update(`sep10:${publicKey}:${randHex}:${expHex}`)
+    .digest('hex')
+    .slice(0, 32);
+  const a = Buffer.from(expectedMac, 'utf8');
+  const b = Buffer.from(providedMac, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+

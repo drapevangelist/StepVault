@@ -1,0 +1,10 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Zero client-side Firestore access. All reads and writes are handled strictly by the Node.js backend.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

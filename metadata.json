@@ -1,0 +1,6 @@
+{
+  "name": "StepVault",
+  "description": "Stellar fitness accountability pools with SEP-10 wallet authentication, Google Health API v4 step verification, and 24-hour anti-cheat review windows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

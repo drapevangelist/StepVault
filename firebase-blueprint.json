@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "AuthChallenge": {
+      "title": "AuthChallenge",
+      "description": "Server-only SEP-10 Stellar authentication nonce challenge.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "publicKey": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "nonce": { "type": "string" },
+        "expiresAt": { "type": "number" },
+        "used": { "type": "boolean" }
+      },
+      "required": ["id", "publicKey", "nonce", "expiresAt", "used"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Server-only private user profile and risk metadata.",
+      "type": "object",
+      "properties": {
+        "publicKey": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "nickname": { "type": "string", "maxLength": 40 },
+        "privateEmail": { "type": "string", "format": "email" },
+        "healthConnected": { "type": "boolean" },
+        "healthUserId": { "type": "string" },
+        "riskScore": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["publicKey", "healthConnected", "riskScore", "createdAt"]
+    },
+    "UserHealthToken": {
+      "title": "UserHealthToken",
+      "description": "AES-256-GCM encrypted Google Health OAuth refresh token (server-only).",
+      "type": "object",
+      "properties": {
+        "publicKey": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "encryptedRefreshToken": { "type": "string" },
+        "iv": { "type": "string" },
+        "authTag": { "type": "string" },
+        "scope": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["publicKey", "encryptedRefreshToken", "iv", "authTag", "scope", "updatedAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "StepVault accountability challenge pool with strict 4-phase lifecycle.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 80 },
+        "createdBy": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "stakeAmountUsdc": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "dailyStepTarget": { "type": "number" },
+        "startTimestamp": { "type": "number" },
+        "endTimestamp": { "type": "number" },
+        "reviewEndTimestamp": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "ACTIVE", "IN_REVIEW", "SETTLED", "CANCELLED"]
+        },
+        "participantCount": { "type": "number" },
+        "totalStakedUsdc": { "type": "number" },
+        "attestationHash": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "title",
+        "createdBy",
+        "stakeAmountUsdc",
+        "durationDays",
+        "dailyStepTarget",
+        "startTimestamp",
+        "endTimestamp",
+        "reviewEndTimestamp",
+        "status",
+        "participantCount",
+        "totalStakedUsdc"
+      ]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "Challenge participant record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "publicKey": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "joinedAt": { "type": "number" },
+        "daysCompleted": { "type": "number" },
+        "payoutUsdc": { "type": "number" },
+        "claimed": { "type": "boolean" }
+      },
+      "required": ["id", "challengeId", "publicKey", "joinedAt", "daysCompleted", "payoutUsdc", "claimed"]
+    },
+    "DailyStep": {
+      "title": "DailyStep",
+      "description": "Reconciled daily step count from Google Health v4 API.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "publicKey": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "dateStr": { "type": "string" },
+        "steps": { "type": "number" },
+        "source": { "type": "string", "enum": ["GOOGLE_HEALTH_API"] },
+        "isFlagged": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["VERIFIED", "FLAGGED", "REJECTED"] },
+        "syncedAt": { "type": "number" }
+      },
+      "required": ["id", "challengeId", "publicKey", "dateStr", "steps", "source", "isFlagged", "verificationStatus", "syncedAt"]
+    },
+    "FraudFlag": {
+      "title": "FraudFlag",
+      "description": "Anti-cheat anomaly flag requiring admin review during IN_REVIEW.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "publicKey": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+        "challengeId": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "steps": { "type": "number" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewedBy": { "type": "string" },
+        "reviewedAt": { "type": "number" }
+      },
+      "required": ["id", "publicKey", "challengeId", "dateStr", "steps", "reason", "status"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable admin action and security audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adminWallet": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "metadata": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "adminWallet", "action", "targetId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/auth_challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/AuthChallenge" },
+      "description": "Server-only SEP-10 auth nonces."
+    },
+    "/users_private/{publicKey}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Server-only user PII and risk metadata."
+    },
+    "/user_health_tokens/{publicKey}": {
+      "schema": { "$ref": "#/entities/UserHealthToken" },
+      "description": "Server-only AES-256-GCM encrypted Google Health refresh tokens."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "StepVault accountability challenge pools."
+    },
+    "/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/Participant" },
+      "description": "Participant challenge progress and payout records."
+    },
+    "/daily_steps/{stepId}": {
+      "schema": { "$ref": "#/entities/DailyStep" },
+      "description": "Verified daily step records synced from Google Health API."
+    },
+    "/fraud_flags/{flagId}": {
+      "schema": { "$ref": "#/entities/FraudFlag" },
+      "description": "Server-only anomaly flags reviewed during the 24h IN_REVIEW window."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Server-only admin audit trail."
+    }
+  }
+}

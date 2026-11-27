@@ -29,7 +29,9 @@ async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T>
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(
-      typeof payload?.error === 'string' ? payload.error : `Request failed (${response.status})`
+      typeof payload?.error === 'string'
+        ? payload.error
+        : `Request failed (${response.status}) for ${url}`
     );
   }
   return payload as T;
